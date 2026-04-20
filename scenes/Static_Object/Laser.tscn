@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dp0m46igxp3b5"]
+
+[node name="Laser" type="Node2D"]
+
+[node name="Line2D" type="Line2D" parent="."]
+width = 2.0
+default_color = Color(0.891291, 2.71939e-06, 5.77569e-07, 1)

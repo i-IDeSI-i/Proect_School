@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cca12ao0x5lg1"]
+
+[ext_resource type="Script" uid="uid://b1ohpu0ty2mo3" path="res://scripts/optics/LightSource.gd" id="1_aw0p4"]
+[ext_resource type="Texture2D" uid="uid://pcx1xrbxmynt" path="res://sprites/HRAM.png" id="2_aw0p4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gfqf1"]
+size = Vector2(88, 49)
+
+[node name="LightSource" type="Node2D"]
+script = ExtResource("1_aw0p4")
+ray_color = Color(1, 0.980392, 0.866667, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-34, -10)
+texture = ExtResource("2_aw0p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-34, 1)
+shape = SubResource("RectangleShape2D_gfqf1")

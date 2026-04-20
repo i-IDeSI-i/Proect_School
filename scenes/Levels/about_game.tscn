@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck05rusokked4"]
+
+[sub_resource type="GDScript" id="GDScript_7a532"]
+script/source = "extends Node2D
+"
+
+[node name="AboutGame" type="Node2D"]
+script = SubResource("GDScript_7a532")

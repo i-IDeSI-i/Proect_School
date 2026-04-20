@@ -1,0 +1,94 @@
+[gd_scene load_steps=8 format=3 uid="uid://bkm4y3yqkleni"]
+
+[ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="1_fkdrv"]
+[ext_resource type="Script" uid="uid://bfadvtwvg7oan" path="res://scripts/optics/LevelSceneController.gd" id="1_o21ul"]
+[ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="2_o21ul"]
+[ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="3_y368g"]
+[ext_resource type="PackedScene" uid="uid://6xdtn62ykg2e" path="res://scenes/Interactive_Object/Mirror.tscn" id="4_l5ivm"]
+[ext_resource type="PackedScene" uid="uid://c3xmes4x51itq" path="res://scenes/Interactive_Object/Target.tscn" id="5_xxpsm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o21ul"]
+size = Vector2(330.5, 19)
+
+[node name="Level1" type="Node2D"]
+script = ExtResource("1_o21ul")
+level_id = 1
+back_button_path = NodePath("TopBar/BackButton")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+offset_right = 332.0
+offset_bottom = 50.0
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("1_fkdrv")
+
+[node name="Label" type="Label" parent="TopBar/BackButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.5
+offset_top = -11.5
+offset_right = 24.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_o21ul")
+text = "Назад"
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_o21ul")
+text = "Уровень 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LightSource" parent="." instance=ExtResource("3_y368g")]
+position = Vector2(107, 135)
+
+[node name="Mirror" parent="." instance=ExtResource("4_l5ivm")]
+position = Vector2(40, 205)
+
+[node name="Mirror2" parent="." instance=ExtResource("4_l5ivm")]
+position = Vector2(69, 205)
+
+[node name="Target" parent="." instance=ExtResource("5_xxpsm")]
+position = Vector2(1021, 559)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["wall"]]
+position = Vector2(985, 385)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_o21ul")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/CollisionShape2D"]
+position = Vector2(0.750034, 0)
+scale = Vector2(1.32, 1)
+texture = ExtResource("1_fkdrv")
+
+[node name="TextEdit" type="TextEdit" parent="."]
+offset_top = 268.0
+offset_right = 306.0
+offset_bottom = 647.0
+theme = ExtResource("2_o21ul")
+text = "О, житель славных Сиракуз,
+Над городом сгустилась мгла.
+Лишь в храме Феба, в этот час,
+Есть свет, что нас спасёт от зла.  
+От римлян нужен нам лишь дар,
+Чтоб отразить врагов удар.
+Зеркал Архимеда дайте луч,
+И вспыхнет пламя среди туч!  
+
+Передвигая зеркала и другие
+элементы направляй луч в 
+цель"

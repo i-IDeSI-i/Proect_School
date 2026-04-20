@@ -1,0 +1,6 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://d1p33pyo5gr28"]
+
+[ext_resource type="FontFile" uid="uid://cq2w470l3rkmy" path="res://PixelifySans-VariableFont_wght.ttf" id="1_f2amg"]
+
+[resource]
+default_font = ExtResource("1_f2amg")

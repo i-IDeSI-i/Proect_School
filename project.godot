@@ -1,0 +1,66 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="MAIN_OPTICA"
+config/description="Головоломки: оптические головоломки"
+run/main_scene="res://scenes/Levels/main_menu.tscn"
+config/features=PackedStringArray("4.4")
+
+[autoload]
+
+GameManager="*res://scripts/game_manager.gd"
+LevelManager="*res://scripts/optics/LevelManager.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
+
+[dotnet]
+
+project/assembly_name="PuzzleOptics"
+
+[file_customization]
+
+folder_colors={
+"res://scenes/Interactive_Object/": "green",
+"res://scenes/Levels/": "green",
+"res://scenes/Static_Object/": "green",
+"res://scripts/new/": "green",
+"res://scripts/new/Interactive_Object/": "green",
+"res://scripts/new/Static_Object/": "green"
+}
+
+[global_group]
+
+prism=""
+mirror=""
+distributor=""
+target=""
+drag_zone=""
+level_button=""
+wall=""
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+2d_physics/layer_1="walls"
+2d_physics/layer_2="optical_elements"
+2d_physics/layer_3="light_rays"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

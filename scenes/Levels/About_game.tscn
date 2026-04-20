@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3 uid="uid://dlcselv6d3jx8"]
+
+[ext_resource type="Texture2D" uid="uid://mlrk78eatywp" path="res://sprites/main_menu.png" id="1_ir2g5"]
+[ext_resource type="Script" uid="uid://dh2t804n6pea6" path="res://scripts/new/Menu/About_game.gd" id="1_qe246"]
+[ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="2_qe246"]
+[ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="3_gqd8n"]
+
+[node name="AboutGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qe246")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(1.2, 1.08)
+texture = ExtResource("1_ir2g5")
+
+[node name="TextEdit" type="TextEdit" parent="."]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -155.0
+offset_right = 348.0
+offset_bottom = 140.0
+grow_vertical = 2
+theme = ExtResource("3_gqd8n")
+text = "Sun_Team
+Слободчиков Егор Васильевич
+Сандакрышин Никита Игоревич 
+Белов Данил Иванович  
+Калмыков Тимофей Андреевич 
+Телегин Матвей Ильич 
+Горбунов Артём Ярославович 
+"
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("2_qe246")
+
+[node name="Label" type="Label" parent="TopBar/BackButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.5
+offset_top = -11.5
+offset_right = 24.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_gqd8n")
+text = "Назад"
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_gqd8n")
+text = "Об Игре"
+horizontal_alignment = 1
+vertical_alignment = 1

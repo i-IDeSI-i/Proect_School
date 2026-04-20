@@ -1,0 +1,104 @@
+[gd_scene load_steps=10 format=3 uid="uid://c5ri2h8epyjiw"]
+
+[ext_resource type="Script" uid="uid://b58ubuv41blts" path="res://scripts/optics/Target.gd" id="1_lk5u8"]
+[ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="2_4jya7"]
+[ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="3_6jqwr"]
+[ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="4_lk5u8"]
+[ext_resource type="PackedScene" uid="uid://exwwehcjtu4a" path="res://scenes/Interactive_Object/Prism.tscn" id="5_lqawa"]
+[ext_resource type="PackedScene" uid="uid://6xdtn62ykg2e" path="res://scenes/Interactive_Object/Mirror.tscn" id="6_6651f"]
+[ext_resource type="PackedScene" uid="uid://c3xmes4x51itq" path="res://scenes/Interactive_Object/Target.tscn" id="7_4jya7"]
+[ext_resource type="PackedScene" uid="uid://78k5kk6pgb6n" path="res://scenes/left_right.tscn" id="8_6jqwr"]
+[ext_resource type="PackedScene" uid="uid://bnwnvuqx8ia8e" path="res://scenes/Static_Object/up_down.tscn" id="9_lqawa"]
+
+[node name="Level5" type="Node2D"]
+script = ExtResource("1_lk5u8")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+offset_right = 332.0
+offset_bottom = 50.0
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("2_4jya7")
+
+[node name="Label" type="Label" parent="TopBar/BackButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.5
+offset_top = -11.5
+offset_right = 24.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_6jqwr")
+text = "Назад"
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_6jqwr")
+text = "Уровень 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LightSource" parent="." instance=ExtResource("4_lk5u8")]
+position = Vector2(474, 358)
+
+[node name="Prism" parent="." instance=ExtResource("5_lqawa")]
+position = Vector2(675, 368)
+
+[node name="Mirror" parent="." instance=ExtResource("6_6651f")]
+position = Vector2(1100, 151)
+
+[node name="Mirror2" parent="." instance=ExtResource("6_6651f")]
+position = Vector2(180, 174)
+
+[node name="Mirror3" parent="." instance=ExtResource("6_6651f")]
+position = Vector2(1118, 423)
+
+[node name="Mirror4" parent="." instance=ExtResource("6_6651f")]
+position = Vector2(522, 54)
+
+[node name="Target" parent="." instance=ExtResource("7_4jya7")]
+position = Vector2(862, 582)
+
+[node name="Target2" parent="." instance=ExtResource("7_4jya7")]
+position = Vector2(127, 597)
+
+[node name="Prism2" parent="." instance=ExtResource("5_lqawa")]
+position = Vector2(197, 347)
+
+[node name="Target3" parent="." instance=ExtResource("7_4jya7")]
+position = Vector2(306, 594)
+
+[node name="StaticBody2D3" parent="." groups=["wall"] instance=ExtResource("8_6jqwr")]
+position = Vector2(466, 272)
+
+[node name="StaticBody2D4" parent="." groups=["wall"] instance=ExtResource("8_6jqwr")]
+position = Vector2(610, 426)
+
+[node name="StaticBody2D" parent="." groups=["wall"] instance=ExtResource("8_6jqwr")]
+position = Vector2(358, 426)
+
+[node name="StaticBody2D2" parent="." groups=["wall"] instance=ExtResource("8_6jqwr")]
+position = Vector2(358, 272)
+
+[node name="UP_DOWN3" parent="." groups=["wall"] instance=ExtResource("9_lqawa")]
+position = Vector2(613, 569)
+
+[node name="UP_DOWN2" parent="." groups=["wall"] instance=ExtResource("9_lqawa")]
+position = Vector2(613, 490)
+
+[node name="UP_DOWN4" parent="." groups=["wall"] instance=ExtResource("9_lqawa")]
+position = Vector2(523, 191)
+
+[node name="UP_DOWN" parent="." groups=["wall"] instance=ExtResource("9_lqawa")]
+position = Vector2(358, 347)

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://csadrj6ka0td3"]
+
+[ext_resource type="Script" uid="uid://dovo8fv2u8y77" path="res://scripts/optics/LightDistributor.gd" id="1_qerf4"]
+[ext_resource type="Texture2D" uid="uid://bb4krac2fenq5" path="res://sprites/icons/128.png" id="2_ygeqg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5uk1j"]
+size = Vector2(62, 60)
+
+[node name="LightDistributor" type="Node2D"]
+script = ExtResource("1_qerf4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["distributor"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(21, 20)
+shape = SubResource("RectangleShape2D_5uk1j")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(20, 19)
+scale = Vector2(2.66667, 2.58333)
+texture = ExtResource("2_ygeqg")

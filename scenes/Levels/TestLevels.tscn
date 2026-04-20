@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://pmuwewmpkuvn"]
+
+[ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="1_72ke8"]
+[ext_resource type="PackedScene" uid="uid://6xdtn62ykg2e" path="res://scenes/Interactive_Object/Mirror.tscn" id="2_iulss"]
+[ext_resource type="PackedScene" uid="uid://c3xmes4x51itq" path="res://scenes/Interactive_Object/Target.tscn" id="3_q3lsm"]
+[ext_resource type="PackedScene" uid="uid://exwwehcjtu4a" path="res://scenes/Interactive_Object/Prism.tscn" id="4_hrymo"]
+[ext_resource type="PackedScene" uid="uid://csadrj6ka0td3" path="res://scenes/Interactive_Object/LightDistributor.tscn" id="5_14bde"]
+[ext_resource type="Script" uid="uid://7uh1qylyqh55" path="res://scripts/optics/DragZone.gd" id="6_hrymo"]
+[ext_resource type="Script" uid="uid://bfadvtwvg7oan" path="res://scripts/optics/LevelSceneController.gd" id="7_level"]
+[ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="8_btn"]
+
+[node name="TestLevels" type="Node2D"]
+script = ExtResource("7_level")
+back_button_path = NodePath("CanvasLayer/TopBar/BackButton")
+
+[node name="LightSource" parent="." instance=ExtResource("1_72ke8")]
+position = Vector2(62, 133)
+start_direction = Vector2(20, 0)
+
+[node name="Target" parent="." instance=ExtResource("3_q3lsm")]
+position = Vector2(250, 333)
+
+[node name="Prism" parent="." instance=ExtResource("4_hrymo")]
+position = Vector2(129, 222)
+
+[node name="LightDistributor" parent="." instance=ExtResource("5_14bde")]
+position = Vector2(183, 35)
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." groups=["drag_zone"]]
+position = Vector2(314, 198)
+script = ExtResource("6_hrymo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="HBoxContainer" parent="CanvasLayer"]
+offset_right = 250.0
+offset_bottom = 50.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="BackButton" type="TextureButton" parent="CanvasLayer/TopBar"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("8_btn")
+
+[node name="Label" type="Label" parent="CanvasLayer/TopBar/BackButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.5
+offset_top = -11.5
+offset_right = 24.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Назад"
+
+[node name="Mirror" parent="." instance=ExtResource("2_iulss")]
+position = Vector2(296, 134)

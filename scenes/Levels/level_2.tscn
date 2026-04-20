@@ -1,0 +1,126 @@
+[gd_scene load_steps=10 format=3 uid="uid://dfnj7j0jvj7qq"]
+
+[ext_resource type="Script" uid="uid://bfadvtwvg7oan" path="res://scripts/optics/LevelSceneController.gd" id="1_yye74"]
+[ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="2_v740s"]
+[ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="3_048ga"]
+[ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="4_2fma4"]
+[ext_resource type="PackedScene" uid="uid://6xdtn62ykg2e" path="res://scenes/Interactive_Object/Mirror.tscn" id="5_a0dj8"]
+[ext_resource type="PackedScene" uid="uid://c3xmes4x51itq" path="res://scenes/Interactive_Object/Target.tscn" id="6_gtx2w"]
+[ext_resource type="Texture2D" uid="uid://dllutu2r8siph" path="res://sprites/ZAkrbITO.png" id="7_v740s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yye74"]
+size = Vector2(20, 255.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v740s"]
+size = Vector2(555, 20)
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("1_yye74")
+level_id = 2
+back_button_path = NodePath("TopBar/BackButton")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+offset_right = 332.0
+offset_bottom = 50.0
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("2_v740s")
+
+[node name="Label" type="Label" parent="TopBar/BackButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.5
+offset_top = -11.5
+offset_right = 24.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_048ga")
+text = "Назад"
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_048ga")
+text = "Уровень 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LightSource" parent="." instance=ExtResource("4_2fma4")]
+position = Vector2(635, 566)
+
+[node name="Mirror" parent="." instance=ExtResource("5_a0dj8")]
+position = Vector2(1098, 605)
+
+[node name="Mirror2" parent="." instance=ExtResource("5_a0dj8")]
+position = Vector2(1096, 155)
+
+[node name="Mirror3" parent="." instance=ExtResource("5_a0dj8")]
+position = Vector2(827, 391)
+
+[node name="Mirror4" parent="." instance=ExtResource("5_a0dj8")]
+position = Vector2(588, 152)
+
+[node name="Target" parent="." instance=ExtResource("6_gtx2w")]
+position = Vector2(85, 576)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." groups=["wall"]]
+position = Vector2(497, 530)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_yye74")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." groups=["wall"]]
+position = Vector2(496, 291)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+shape = SubResource("RectangleShape2D_yye74")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." groups=["wall"]]
+position = Vector2(1031, 289)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(0, 9.125)
+shape = SubResource("RectangleShape2D_yye74")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="." groups=["wall"]]
+position = Vector2(795, 123)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+shape = SubResource("RectangleShape2D_yye74")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="." groups=["wall"]]
+position = Vector2(785, 438)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+position = Vector2(-18.5, 0)
+shape = SubResource("RectangleShape2D_v740s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(497.25, 404.5)
+scale = Vector2(0.671874, 15.1562)
+texture = ExtResource("7_v740s")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(768, 438.625)
+scale = Vector2(17.25, 0.664064)
+texture = ExtResource("7_v740s")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(1032.5, 310.125)
+scale = Vector2(0.718747, 8.69531)
+texture = ExtResource("7_v740s")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(797.184, 123.316)
+scale = Vector2(0.676025, 7.98024)
+texture = ExtResource("7_v740s")

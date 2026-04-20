@@ -1,0 +1,122 @@
+[gd_scene load_steps=7 format=3 uid="uid://b6nh58v3f7bfs"]
+
+[ext_resource type="Script" uid="uid://d3cd88vy6wq7i" path="res://scripts/new/Menu/main_menu.gd" id="1_towmw"]
+[ext_resource type="Texture2D" uid="uid://mlrk78eatywp" path="res://sprites/main_menu.png" id="2_lars7"]
+[ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="3_cbtn6"]
+[ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="4_gken0"]
+
+[sub_resource type="Theme" id="Theme_l6cm7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ln24"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lars7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_l6cm7")
+script = ExtResource("1_towmw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(575.5, 326)
+scale = Vector2(1.20104, 1.08)
+sprite_frames = SubResource("SpriteFrames_8ln24")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -112.0
+offset_right = 300.0
+offset_bottom = 152.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_cbtn6")
+text = "Дар Феба"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("4_gken0")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/PlayButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -11.5
+offset_right = 28.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_cbtn6")
+text = "Играть"
+
+[node name="AboutButton" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("4_gken0")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/AboutButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -11.5
+offset_right = 28.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_cbtn6")
+text = "об игре"
+
+[node name="QuitButton" type="TextureButton" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("4_gken0")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/QuitButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -11.5
+offset_right = 28.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_cbtn6")
+text = "ВЫход"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+pitch_scale = 0.75
+autoplay = true

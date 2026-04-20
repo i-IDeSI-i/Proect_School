@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://78k5kk6pgb6n"]
+
+[ext_resource type="Texture2D" uid="uid://dllutu2r8siph" path="res://sprites/ZAkrbITO.png" id="1_88yk1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_66n51"]
+size = Vector2(276, 20)
+
+[node name="StaticBody2D" type="StaticBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(128, 0)
+shape = SubResource("RectangleShape2D_66n51")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(128.5, 1.33514e-05)
+scale = Vector2(8.59375, 0.625001)
+texture = ExtResource("1_88yk1")

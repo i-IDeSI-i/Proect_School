@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqgg2bkynry6q"]
+
+[ext_resource type="Texture2D" uid="uid://dtxokxdnck7c5" path="res://sprites/light_source.svg" id="2_hp2uw"]
+
+[sub_resource type="GDScript" id="GDScript_qbl0f"]
+script/source = "extends Node2D
+
+@export var laser_scene: PackedScene
+
+func _physics_process(_delta):
+	# Legacy-скрипт: старая система LightManager отключена.
+	# Оставляем безопасное поведение без падений, если этот префаб случайно используется.
+	if Engine.get_process_frames() == 1:
+		push_warning(\"Legacy LightSource is deprecated. Use res://scenes/Interactive_Object/LightSource.tscn\")
+	return
+"
+
+[sub_resource type="PackedScene" id="PackedScene_uj667"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("Laser", "Node2D", "Line2D", "Line2D", "width", "default_color"),
+"node_count": 2,
+"node_paths": [NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 1073741824, 0, 3, 2, -1, 2, 4, 0, 5, 1, 0),
+"variants": [2.0, Color(0.891291, 2.71939e-06, 5.77569e-07, 1)],
+"version": 3
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8bmn"]
+size = Vector2(20, 48)
+
+[node name="LightSource" type="StaticBody2D"]
+collision_layer = 2
+script = SubResource("GDScript_qbl0f")
+laser_scene = SubResource("PackedScene_uj667")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(9.53674e-07, 1.90735e-06)
+scale = Vector2(0.3125, 0.75)
+texture = ExtResource("2_hp2uw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_u8bmn")
+
+[node name="BeamSpawnPoint" type="Marker2D" parent="."]

@@ -1,0 +1,138 @@
+[gd_scene load_steps=11 format=3 uid="uid://box0e8vp5nd6g"]
+
+[ext_resource type="Script" uid="uid://bfadvtwvg7oan" path="res://scripts/optics/LevelSceneController.gd" id="1_cmqrq"]
+[ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="2_q42d0"]
+[ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="3_r00u7"]
+[ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="4_7a7m7"]
+[ext_resource type="PackedScene" uid="uid://exwwehcjtu4a" path="res://scenes/Interactive_Object/Prism.tscn" id="5_3bqyq"]
+[ext_resource type="PackedScene" uid="uid://6xdtn62ykg2e" path="res://scenes/Interactive_Object/Mirror.tscn" id="6_lpoy4"]
+[ext_resource type="PackedScene" uid="uid://c3xmes4x51itq" path="res://scenes/Interactive_Object/Target.tscn" id="7_p3qha"]
+[ext_resource type="Texture2D" uid="uid://dllutu2r8siph" path="res://sprites/ZAkrbITO.png" id="8_q42d0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r00u7"]
+size = Vector2(323, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q42d0"]
+size = Vector2(24, 456)
+
+[node name="Level4" type="Node2D"]
+script = ExtResource("1_cmqrq")
+level_id = 4
+back_button_path = NodePath("TopBar/BackButton")
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+offset_right = 332.0
+offset_bottom = 50.0
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="BackButton" type="TextureButton" parent="TopBar"]
+custom_minimum_size = Vector2(250, 50)
+layout_mode = 2
+texture_normal = ExtResource("2_q42d0")
+
+[node name="Label" type="Label" parent="TopBar/BackButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.5
+offset_top = -11.5
+offset_right = 24.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_r00u7")
+text = "Назад"
+
+[node name="TitleLabel" type="Label" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_r00u7")
+text = "Уровень 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LightSource" parent="." instance=ExtResource("4_7a7m7")]
+position = Vector2(83, 356)
+
+[node name="Prism" parent="." instance=ExtResource("5_3bqyq")]
+position = Vector2(227, 356)
+
+[node name="Mirror" parent="." instance=ExtResource("6_lpoy4")]
+position = Vector2(562, 515)
+
+[node name="Mirror2" parent="." instance=ExtResource("6_lpoy4")]
+position = Vector2(311, 171)
+
+[node name="Mirror3" parent="." instance=ExtResource("6_lpoy4")]
+position = Vector2(684, 244)
+
+[node name="Target" parent="." instance=ExtResource("7_p3qha")]
+position = Vector2(138, 571)
+
+[node name="Target2" parent="." instance=ExtResource("7_p3qha")]
+position = Vector2(1046, 106)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(12, 431)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(149.5, 0)
+shape = SubResource("RectangleShape2D_r00u7")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(150, -1.14441e-05)
+scale = Vector2(10.0625, 0.624999)
+texture = ExtResource("8_q42d0")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+position = Vector2(13, 267)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(149.5, 0)
+shape = SubResource("RectangleShape2D_r00u7")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D2"]
+position = Vector2(150, -1.14441e-05)
+scale = Vector2(10.0625, 0.624999)
+texture = ExtResource("8_q42d0")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="."]
+position = Vector2(865, 634)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
+position = Vector2(-2, -218)
+shape = SubResource("RectangleShape2D_q42d0")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D3"]
+position = Vector2(-2.5, -215)
+scale = Vector2(0.84375, 14.4375)
+texture = ExtResource("8_q42d0")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="."]
+position = Vector2(743, 187)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(149.5, 0)
+shape = SubResource("RectangleShape2D_r00u7")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D4"]
+position = Vector2(150, -1.14441e-05)
+scale = Vector2(10.0625, 0.624999)
+texture = ExtResource("8_q42d0")
+
+[node name="StaticBody2D5" type="StaticBody2D" parent="."]
+position = Vector2(228, 430)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
+position = Vector2(149.5, 0)
+shape = SubResource("RectangleShape2D_r00u7")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D5"]
+position = Vector2(150, -1.14441e-05)
+scale = Vector2(10.0625, 0.624999)
+texture = ExtResource("8_q42d0")
