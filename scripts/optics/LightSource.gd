@@ -16,6 +16,8 @@ signal ray_updated(points: PackedVector2Array)
 
 var _active: bool = false
 var _line_pool: Array[Line2D] = []
+var _last_touch_press_ms: int = -100000
+var _mouse_after_touch_block_ms: int = 180
 
 
 func _ready() -> void:
@@ -35,13 +37,30 @@ func _exit_tree() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		var mp := get_global_mouse_position()
-		if mp.distance_to(global_position) <= click_radius:
-			_active = not _active
-			var lm := get_node_or_null("/root/LevelManager")
-			if lm != null and _active:
-				lm.reset_level_state()
-			_recalculate_and_draw()
+		# На мобильных одно касание может дублироваться как MouseButton.
+		# Игнорируем "мышь" сразу после ScreenTouch, чтобы не было мгновенного on->off.
+		var now_ms := Time.get_ticks_msec()
+		if now_ms - _last_touch_press_ms <= _mouse_after_touch_block_ms:
+			return
+		var mp := _screen_to_world(event.position)
+		_try_toggle_from_point(mp)
+	elif event is InputEventScreenTouch and event.pressed:
+		_last_touch_press_ms = Time.get_ticks_msec()
+		var tp := _screen_to_world(event.position)
+		_try_toggle_from_point(tp)
+
+
+func _try_toggle_from_point(world_point: Vector2) -> void:
+	if world_point.distance_to(global_position) <= click_radius:
+		_active = not _active
+		var lm := get_node_or_null("/root/LevelManager")
+		if lm != null and _active:
+			lm.reset_level_state()
+		_recalculate_and_draw()
+
+
+func _screen_to_world(screen_pos: Vector2) -> Vector2:
+	return get_viewport().get_canvas_transform().affine_inverse() * screen_pos
 
 
 func _on_optics_changed() -> void:

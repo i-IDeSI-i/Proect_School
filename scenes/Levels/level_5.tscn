@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://c5ri2h8epyjiw"]
+[gd_scene load_steps=11 format=3 uid="uid://c5ri2h8epyjiw"]
 
 [ext_resource type="Script" uid="uid://b58ubuv41blts" path="res://scripts/optics/Target.gd" id="1_lk5u8"]
 [ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="2_4jya7"]
+[ext_resource type="Texture2D" uid="uid://cg5b55py3p1gq" path="res://sprites/lvl_5.png" id="2_lqawa"]
 [ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="3_6jqwr"]
 [ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="4_lk5u8"]
 [ext_resource type="PackedScene" uid="uid://exwwehcjtu4a" path="res://scenes/Interactive_Object/Prism.tscn" id="5_lqawa"]
@@ -12,6 +13,11 @@
 
 [node name="Level5" type="Node2D"]
 script = ExtResource("1_lk5u8")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(575.5, 324)
+scale = Vector2(1.20312, 1.08)
+texture = ExtResource("2_lqawa")
 
 [node name="TopBar" type="HBoxContainer" parent="."]
 offset_right = 332.0
@@ -68,7 +74,7 @@ position = Vector2(1118, 423)
 position = Vector2(522, 54)
 
 [node name="Target" parent="." instance=ExtResource("7_4jya7")]
-position = Vector2(862, 582)
+position = Vector2(872, 578)
 
 [node name="Target2" parent="." instance=ExtResource("7_4jya7")]
 position = Vector2(127, 597)
@@ -77,7 +83,7 @@ position = Vector2(127, 597)
 position = Vector2(197, 347)
 
 [node name="Target3" parent="." instance=ExtResource("7_4jya7")]
-position = Vector2(306, 594)
+position = Vector2(295, 558)
 
 [node name="StaticBody2D3" parent="." groups=["wall"] instance=ExtResource("8_6jqwr")]
 position = Vector2(466, 272)
@@ -95,7 +101,7 @@ position = Vector2(358, 272)
 position = Vector2(613, 569)
 
 [node name="UP_DOWN2" parent="." groups=["wall"] instance=ExtResource("9_lqawa")]
-position = Vector2(613, 490)
+position = Vector2(614, 488)
 
 [node name="UP_DOWN4" parent="." groups=["wall"] instance=ExtResource("9_lqawa")]
 position = Vector2(523, 191)

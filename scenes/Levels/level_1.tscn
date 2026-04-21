@@ -1,19 +1,25 @@
-[gd_scene load_steps=8 format=3 uid="uid://bkm4y3yqkleni"]
+[gd_scene load_steps=9 format=3 uid="uid://bkm4y3yqkleni"]
 
 [ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="1_fkdrv"]
 [ext_resource type="Script" uid="uid://bfadvtwvg7oan" path="res://scripts/optics/LevelSceneController.gd" id="1_o21ul"]
 [ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="2_o21ul"]
+[ext_resource type="Texture2D" uid="uid://t6c3lp4o0xfy" path="res://sprites/lvl_1.png" id="2_y368g"]
 [ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="3_y368g"]
 [ext_resource type="PackedScene" uid="uid://6xdtn62ykg2e" path="res://scenes/Interactive_Object/Mirror.tscn" id="4_l5ivm"]
 [ext_resource type="PackedScene" uid="uid://c3xmes4x51itq" path="res://scenes/Interactive_Object/Target.tscn" id="5_xxpsm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o21ul"]
-size = Vector2(330.5, 19)
+size = Vector2(478.25, 91)
 
 [node name="Level1" type="Node2D"]
 script = ExtResource("1_o21ul")
 level_id = 1
 back_button_path = NodePath("TopBar/BackButton")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(576, 324)
+scale = Vector2(1.2, 1.08)
+texture = ExtResource("2_y368g")
 
 [node name="TopBar" type="HBoxContainer" parent="."]
 offset_right = 332.0
@@ -67,13 +73,8 @@ position = Vector2(1021, 559)
 position = Vector2(985, 385)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(1, -0.5)
+position = Vector2(-72.875, -9.5)
 shape = SubResource("RectangleShape2D_o21ul")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D/CollisionShape2D"]
-position = Vector2(0.750034, 0)
-scale = Vector2(1.32, 1)
-texture = ExtResource("1_fkdrv")
 
 [node name="TextEdit" type="TextEdit" parent="."]
 offset_top = 268.0

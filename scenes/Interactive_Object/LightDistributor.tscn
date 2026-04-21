@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://csadrj6ka0td3"]
 
 [ext_resource type="Script" uid="uid://dovo8fv2u8y77" path="res://scripts/optics/LightDistributor.gd" id="1_qerf4"]
-[ext_resource type="Texture2D" uid="uid://bb4krac2fenq5" path="res://sprites/icons/128.png" id="2_ygeqg"]
+[ext_resource type="Texture2D" uid="uid://ys50oh65sgqo" path="res://sprites/icons/128.png" id="2_ygeqg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5uk1j"]
 size = Vector2(62, 60)

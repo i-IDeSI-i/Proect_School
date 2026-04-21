@@ -1,23 +1,28 @@
 [gd_scene load_steps=10 format=3 uid="uid://dfnj7j0jvj7qq"]
 
 [ext_resource type="Script" uid="uid://bfadvtwvg7oan" path="res://scripts/optics/LevelSceneController.gd" id="1_yye74"]
+[ext_resource type="Texture2D" uid="uid://c1rm81k3w2wtg" path="res://sprites/lvl_2.png" id="2_048ga"]
 [ext_resource type="Texture2D" uid="uid://bvjlybtpub04l" path="res://sprites/button.jpeg" id="2_v740s"]
 [ext_resource type="Theme" uid="uid://d1p33pyo5gr28" path="res://MAIN_Theme.tres" id="3_048ga"]
 [ext_resource type="PackedScene" uid="uid://cca12ao0x5lg1" path="res://scenes/Interactive_Object/LightSource.tscn" id="4_2fma4"]
 [ext_resource type="PackedScene" uid="uid://6xdtn62ykg2e" path="res://scenes/Interactive_Object/Mirror.tscn" id="5_a0dj8"]
 [ext_resource type="PackedScene" uid="uid://c3xmes4x51itq" path="res://scenes/Interactive_Object/Target.tscn" id="6_gtx2w"]
-[ext_resource type="Texture2D" uid="uid://dllutu2r8siph" path="res://sprites/ZAkrbITO.png" id="7_v740s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yye74"]
-size = Vector2(20, 255.75)
+size = Vector2(33, 248.938)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v740s"]
-size = Vector2(555, 20)
+size = Vector2(587.5, 24)
 
 [node name="Level2" type="Node2D"]
 script = ExtResource("1_yye74")
 level_id = 2
 back_button_path = NodePath("TopBar/BackButton")
+
+[node name="Sprite2D5" type="Sprite2D" parent="."]
+position = Vector2(577.5, 325)
+scale = Vector2(1.19896, 1.08333)
+texture = ExtResource("2_048ga")
 
 [node name="TopBar" type="HBoxContainer" parent="."]
 offset_right = 332.0
@@ -59,19 +64,19 @@ vertical_alignment = 1
 position = Vector2(635, 566)
 
 [node name="Mirror" parent="." instance=ExtResource("5_a0dj8")]
-position = Vector2(1098, 605)
+position = Vector2(738, 609)
 
 [node name="Mirror2" parent="." instance=ExtResource("5_a0dj8")]
-position = Vector2(1096, 155)
+position = Vector2(684, 613)
 
 [node name="Mirror3" parent="." instance=ExtResource("5_a0dj8")]
-position = Vector2(827, 391)
+position = Vector2(737, 492)
 
 [node name="Mirror4" parent="." instance=ExtResource("5_a0dj8")]
-position = Vector2(588, 152)
+position = Vector2(681, 494)
 
 [node name="Target" parent="." instance=ExtResource("6_gtx2w")]
-position = Vector2(85, 576)
+position = Vector2(170, 444)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." groups=["wall"]]
 position = Vector2(497, 530)
@@ -89,38 +94,19 @@ shape = SubResource("RectangleShape2D_yye74")
 position = Vector2(1031, 289)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3"]
-position = Vector2(0, 9.125)
+position = Vector2(15, 16.5)
 shape = SubResource("RectangleShape2D_yye74")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." groups=["wall"]]
 position = Vector2(795, 123)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4"]
+position = Vector2(2, -17)
 shape = SubResource("RectangleShape2D_yye74")
 
 [node name="StaticBody2D5" type="StaticBody2D" parent="." groups=["wall"]]
 position = Vector2(785, 438)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
-position = Vector2(-18.5, 0)
+position = Vector2(-1.75, 3)
 shape = SubResource("RectangleShape2D_v740s")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(497.25, 404.5)
-scale = Vector2(0.671874, 15.1562)
-texture = ExtResource("7_v740s")
-
-[node name="Sprite2D2" type="Sprite2D" parent="."]
-position = Vector2(768, 438.625)
-scale = Vector2(17.25, 0.664064)
-texture = ExtResource("7_v740s")
-
-[node name="Sprite2D3" type="Sprite2D" parent="."]
-position = Vector2(1032.5, 310.125)
-scale = Vector2(0.718747, 8.69531)
-texture = ExtResource("7_v740s")
-
-[node name="Sprite2D4" type="Sprite2D" parent="."]
-position = Vector2(797.184, 123.316)
-scale = Vector2(0.676025, 7.98024)
-texture = ExtResource("7_v740s")
